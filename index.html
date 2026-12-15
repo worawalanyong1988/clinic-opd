@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <link rel="icon" href="data:,">
+    <title>คลินิก OPD — ระบบจัดการผู้ป่วยนอก</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="คลินิก OPD หน้าหลัก">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span><strong>คลินิก</strong><small>OUTPATIENT CARE</small></span>
+        </a>
+        <div class="clinic-switch"><span class="clinic-avatar">ส</span><span><strong>คลินิกสุขใจ</strong><small>สาขาหลัก</small></span><span class="chevron">⌄</span></div>
+        <p class="nav-label">เมนูหลัก</p>
+        <nav aria-label="เมนูหลัก">
+          <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> ภาพรวมวันนี้</button>
+          <button class="nav-item" data-view="patients"><span class="nav-icon">♙</span> ทะเบียนผู้ป่วย</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="prototype-note"><span class="note-icon">ⓘ</span><p><strong>โหมดทดลอง</strong><br>ใช้ข้อมูลสมมติเท่านั้น</p></div>
+          <div class="user-profile"><span class="user-avatar">พ</span><span><strong>ผู้ดูแลระบบ</strong><small>เจ้าหน้าที่คลินิก</small></span><span class="more">•••</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs">คลินิกสุขใจ <span>/</span> <strong id="breadcrumb-current">ภาพรวมวันนี้</strong></div>
+          <div class="topbar-right"><span class="today-date" id="today-date"></span><span class="top-avatar">พ</span></div>
+        </header>
+
+        <section class="content">
+          <div class="safety-banner"><span aria-hidden="true">⚠</span><div><strong>ต้นแบบสำหรับทดลองเท่านั้น</strong><span>อย่ากรอกหรือบันทึกข้อมูลผู้ป่วยจริง — ข้อมูลถูกเก็บไว้ในเบราว์เซอร์เครื่องนี้โดยไม่มีระบบเข้าสู่ระบบหรือการเข้ารหัส</span></div><button id="dismiss-banner" aria-label="ปิดข้อความ">×</button></div>
+
+          <section id="dashboard-view">
+            <div class="page-heading">
+              <div><p class="eyebrow">วันทำการของคลินิก</p><h1>ภาพรวมวันนี้ <span class="live-dot"></span></h1><p class="subtitle">ติดตามผู้ป่วยและจัดการคิวตรวจในที่เดียว</p></div>
+              <button class="button button-primary" id="open-registration"><span>＋</span> ลงทะเบียนผู้ป่วย</button>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat-card"><div class="stat-top"><span>ผู้ป่วยวันนี้</span><span class="stat-icon mint">♙</span></div><strong id="stat-total">0</strong><small>รายการรับบริการ</small></article>
+              <article class="stat-card"><div class="stat-top"><span>รอตรวจ</span><span class="stat-icon yellow">◷</span></div><strong id="stat-waiting">0</strong><small>อยู่ในคิว</small></article>
+              <article class="stat-card"><div class="stat-top"><span>กำลังตรวจ</span><span class="stat-icon blue">＋</span></div><strong id="stat-in-service">0</strong><small>กำลังรับบริการ</small></article>
+              <article class="stat-card"><div class="stat-top"><span>ตรวจเสร็จแล้ว</span><span class="stat-icon lilac">✓</span></div><strong id="stat-done">0</strong><small>ปิดรายการแล้ว</small></article>
+            </div>
+
+            <div class="section-heading"><div><h2>คิวตรวจวันนี้</h2><p>รายการรับบริการเรียงตามเวลาลงทะเบียน</p></div><button class="button button-secondary" id="show-patients">ดูทะเบียนผู้ป่วย <span>→</span></button></div>
+            <div class="queue-card">
+              <div class="queue-toolbar"><div class="queue-title"><span class="queue-indicator"></span><strong>คิวผู้ป่วย</strong><span class="count-pill" id="queue-count">0</span></div><label class="search-box"><span>⌕</span><input id="queue-search" type="search" placeholder="ค้นหาชื่อ หรือเลขที่ผู้ป่วย" aria-label="ค้นหาคิวผู้ป่วย"></label></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>ผู้ป่วย</th><th>อาการเบื้องต้น</th><th>เวลาลงทะเบียน</th><th>สถานะ</th><th class="actions-heading">จัดการ</th></tr></thead>
+                  <tbody id="queue-body"></tbody>
+                </table>
+                <div class="empty-state hidden" id="queue-empty"><span>☷</span><strong>ยังไม่มีรายการในคิว</strong><p>ลงทะเบียนผู้ป่วยเพื่อเริ่มจัดคิวตรวจ</p><button class="button button-primary" id="empty-register">＋ ลงทะเบียนผู้ป่วย</button></div>
+              </div>
+              <div class="table-footer"><span id="queue-summary"></span><button class="text-button" id="reset-demo">คืนค่าข้อมูลตัวอย่าง</button></div>
+            </div>
+          </section>
+
+          <section id="patients-view" class="hidden">
+            <div class="page-heading">
+              <div><p class="eyebrow">ข้อมูลสำหรับทดสอบ</p><h1>ทะเบียนผู้ป่วย</h1><p class="subtitle">ค้นหาและดูรายชื่อผู้ป่วยตัวอย่างที่บันทึกไว้ในเครื่องนี้</p></div>
+              <button class="button button-primary" id="open-registration-patients"><span>＋</span> ลงทะเบียนผู้ป่วย</button>
+            </div>
+            <div class="queue-card patients-card">
+              <div class="queue-toolbar"><div class="queue-title"><span class="queue-indicator"></span><strong>รายชื่อผู้ป่วย</strong><span class="count-pill" id="patients-count">0</span></div><label class="search-box"><span>⌕</span><input id="patient-search" type="search" placeholder="ค้นหาชื่อ หรือเลขที่ผู้ป่วย" aria-label="ค้นหาผู้ป่วย"></label></div>
+              <div class="table-wrap"><table><thead><tr><th>เลขที่ผู้ป่วย</th><th>ชื่อ-นามสกุล</th><th>เพศ</th><th>เบอร์ติดต่อ</th><th>วันที่ลงทะเบียน</th></tr></thead><tbody id="patients-body"></tbody></table><div class="empty-state hidden" id="patients-empty"><span>♙</span><strong>ไม่พบรายชื่อผู้ป่วย</strong><p>ลองค้นหาด้วยคำอื่น หรือลงทะเบียนผู้ป่วยใหม่</p></div></div>
+              <div class="table-footer"><span id="patients-summary"></span></div>
+            </div>
+          </section>
+          <footer class="footer">คลินิก OPD <span>·</span> ต้นแบบเพื่อการศึกษาและทดสอบเท่านั้น</footer>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="registration-dialog" class="registration-dialog">
+      <form id="registration-form">
+        <div class="dialog-heading"><div><p class="eyebrow">ผู้ป่วยใหม่ · ผู้ป่วยนอก</p><h2>ลงทะเบียนผู้ป่วย</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="ปิด">×</button></div>
+        <p class="dialog-warning">กรุณาใช้ข้อมูลสมมติเท่านั้นในต้นแบบนี้</p>
+        <div class="form-grid">
+          <label class="field full">ชื่อ-นามสกุล <span class="required">*</span><input name="name" required maxlength="100" placeholder="เช่น สมชาย ใจดี"></label>
+          <label class="field">เพศ<select name="sex"><option value="">ไม่ระบุ</option><option value="หญิง">หญิง</option><option value="ชาย">ชาย</option><option value="อื่น ๆ">อื่น ๆ</option></select></label>
+          <label class="field">เบอร์ติดต่อ<input name="phone" inputmode="tel" maxlength="20" placeholder="เช่น 08X-XXX-XXXX"></label>
+          <label class="field full">อาการเบื้องต้น <span class="required">*</span><textarea name="complaint" required maxlength="240" rows="3" placeholder="ระบุอาการสั้น ๆ (ข้อมูลสมมติ)"></textarea></label>
+        </div>
+        <div class="dialog-actions"><button type="button" class="button button-secondary" id="cancel-dialog">ยกเลิก</button><button type="submit" class="button button-primary">บันทึกและเข้าคิว <span>→</span></button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
